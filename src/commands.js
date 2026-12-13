@@ -1,24 +1,56 @@
-// Your bot's behaviour. Add commands here; grammY's docs (grammy.dev) cover
-// keyboards, sessions, files, inline queries and everything else.
+// Перекусы
+  bot.callbackQuery("snacks", async (ctx) => {
+    await ctx.answerCallbackQuery();
 
-import { InlineKeyboard } from "grammy"
+    await ctx.reply(
+      " ИДЕИ ПЕРЕКУСОВ\n\n" +
+      "• Фрукты.\n" +
+      "• Йогурт.\n" +
+      "• Орехи.\n" +
+      "• Сыр с хлебом.\n" +
+      "• Бутерброд.\n\n" +
+      "Перекус — это нормально."
+    );
+  });
 
-export function registerCommands(bot) {
-  bot.command("start", (ctx) =>
-    ctx.reply(`Hi ${ctx.from?.first_name ?? "there"}. I am alive and hosted on FadeHost. Send /help to see what I can do.`, {
-      reply_markup: new InlineKeyboard().text("Ping me", "ping"),
-    }),
-  )
+  // График
+  bot.callbackQuery("schedule", async (ctx) => {
+    await ctx.answerCallbackQuery();
 
-  bot.command("help", (ctx) =>
-    ctx.reply(["Commands:", "/start  say hello", "/help   this list", "/ping   check I am awake", "/id     show chat and user ids", "", "Send me any text and I echo it back."].join("\n")),
-  )
+    await ctx.reply(
+      " МОЙ ГРАФИК\n\n" +
+      "Понедельник — активность.\n" +
+      "Вторник — прогулка.\n" +
+      "Среда — растяжка.\n" +
+      "Четверг — отдых.\n" +
+      "Пятница — активность.\n" +
+      "Суббота — любимое занятие.\n" +
+      "Воскресенье — отдых."
+    );
+  });
 
-  bot.command("ping", (ctx) => ctx.reply("pong"))
+  // Прогресс
+  bot.callbackQuery("progress", async (ctx) => {
+    await ctx.answerCallbackQuery();
 
-  bot.command("id", (ctx) => ctx.reply(`Chat id: ${ctx.chat.id}\nYour id: ${ctx.from?.id ?? "unknown"}`))
+    await ctx.reply(
+      " МОЙ ПРОГРЕСС\n\n" +
+      "Пока статистика не подключена.\n\n" +
+      "Позже добавим сохранение выполненных тренировок, " +
+      "привычек и самочувствия."
+    );
+  });
 
-  bot.callbackQuery("ping", (ctx) => ctx.answerCallbackQuery({ text: "pong" }))
+  // Сканер продуктов
+  bot.callbackQuery("scanner", async (ctx) => {
+    await ctx.answerCallbackQuery();
 
-  bot.on("message:text", (ctx) => ctx.reply(ctx.message.text))
+    await ctx.reply(
+      " СКАНЕР ПРОДУКТОВ\n\n" +
+      "Сканирование фотографий этикеток " +
+      "пока не подключено.\n\n" +
+      "Следующим этапом добавим распознавание " +
+      "состава продуктов."
+    );
+  });
 }
